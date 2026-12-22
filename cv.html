@@ -333,106 +333,172 @@
             .cv-subnav { gap: 1.25rem; }
         }
 
-        @media print {
-            .navbar, footer, .cv-actions, .cv-subnav { display: none !important; }
+        .cv-print-contact { display: none; }
 
-            body {
+        @media print {
+            .navbar, footer, .cv-actions, .cv-subnav, .hamburger { display: none !important; }
+
+            html, body {
                 background: white !important;
                 animation: none !important;
-                font-size: 8.5pt;
-                line-height: 1.35;
-                color: #000;
+                font-size: 10pt !important;
+                line-height: 1.35 !important;
+                color: #111 !important;
+                word-spacing: normal !important;
             }
 
             .cv-wrap {
-                max-width: 100%;
-                padding: 0;
-                margin: 0;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
 
-            .cv-block { margin-bottom: 0.6rem; }
-            .section-marker { margin-bottom: 0.4rem; }
-            .section-marker-label { font-size: 6.5pt; color: #666; }
-            .section-marker-rule { background: #bbb; }
+            .cv-name {
+                font-size: 18pt !important;
+                margin-bottom: 2pt !important;
+                color: #000 !important;
+            }
 
-            .cv-item { margin-bottom: 0.4rem; }
-            .cv-role { font-size: 8.5pt; font-weight: 600; color: #000; }
-            .cv-date { font-size: 7.5pt; color: #555; }
-            .cv-item p { font-size: 8pt; color: #333; line-height: 1.3; }
+            .cv-title {
+                font-size: 9pt !important;
+                margin-bottom: 4pt !important;
+                letter-spacing: 0.08em !important;
+                color: #333 !important;
+            }
+
+            .cv-print-contact {
+                display: block !important;
+                font-family: 'Inter', sans-serif;
+                font-size: 8.5pt;
+                color: #333;
+                margin: 0 0 8pt;
+            }
+
+            .cv-summary {
+                font-size: 9.5pt !important;
+                line-height: 1.4 !important;
+                margin-bottom: 10pt !important;
+                max-width: none !important;
+                color: #222 !important;
+            }
+
+            .cv-block {
+                margin-bottom: 10pt !important;
+                page-break-inside: auto !important;
+            }
+
+            .section-marker { margin-bottom: 5pt !important; }
+            .section-marker-label {
+                font-size: 8pt !important;
+                color: #333 !important;
+                letter-spacing: 0.12em !important;
+            }
+            .section-marker-rule { background: #999 !important; }
+
+            .cv-item {
+                margin-bottom: 5pt !important;
+                page-break-inside: avoid;
+            }
+            .cv-item-header {
+                flex-direction: row !important;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+            .cv-role { font-size: 10pt !important; font-weight: 600; color: #000 !important; }
+            .cv-date { font-size: 8.5pt !important; color: #444 !important; white-space: nowrap; }
+            .cv-item p, .cv-inst {
+                font-size: 9pt !important;
+                color: #333 !important;
+                line-height: 1.35 !important;
+            }
 
             .cv-sublabel {
-                font-size: 6.5pt;
-                margin: 0.5rem 0 0.2rem;
-                color: #888;
+                font-size: 8pt !important;
+                margin: 7pt 0 2pt !important;
+                color: #444 !important;
             }
 
-            /* Publications — this is where the pages come from */
             .pub-type {
-                font-size: 7.5pt;
-                margin: 0.7rem 0 0.15rem;
-                color: #444;
-                letter-spacing: 0.12em;
+                font-size: 8.5pt !important;
+                margin: 10pt 0 3pt !important;
+                color: #222 !important;
+                letter-spacing: 0.1em !important;
+                page-break-after: avoid;
             }
 
             .pub-year {
-                font-size: 6.5pt;
-                margin: 0.5rem 0 0.15rem;
-                color: #888;
-                border-top: 0.5px solid #ddd;
-                padding-top: 0.3rem;
+                font-size: 8pt !important;
+                margin: 7pt 0 3pt !important;
+                color: #444 !important;
+                border-top: 0.5px solid #ccc;
+                padding-top: 4pt;
+                page-break-after: avoid;
             }
 
             .pub-entry {
-                margin-bottom: 0.2rem;
-                padding-bottom: 0.2rem;
-                border-bottom: none;
+                margin-bottom: 5pt !important;
+                padding-bottom: 0 !important;
+                border-bottom: none !important;
                 page-break-inside: avoid;
             }
 
             .pub-title {
-                font-size: 8.5pt;
-                font-weight: 600;
-                color: #000;
-                line-height: 1.3;
-                margin-bottom: 0;
+                font-size: 9.5pt !important;
+                font-weight: 600 !important;
+                color: #000 !important;
+                line-height: 1.3 !important;
+                margin-bottom: 0 !important;
             }
 
             .pub-authors {
-                font-size: 7.5pt;
-                color: #444;
-                line-height: 1.25;
-                margin-bottom: 0;
+                font-size: 8.5pt !important;
+                color: #333 !important;
+                line-height: 1.3 !important;
+                margin-bottom: 0 !important;
             }
 
             .pub-venue {
-                font-size: 7.5pt;
-                color: #555;
+                font-size: 8.5pt !important;
+                color: #333 !important;
                 font-style: italic;
-                line-height: 1.25;
+                line-height: 1.3 !important;
             }
 
-            .fund-entry { margin-bottom: 0.3rem; }
-            .fund-title { font-size: 8.5pt; font-weight: 600; color: #000; }
-            .fund-detail { font-size: 8pt; color: #444; line-height: 1.3; }
+            .fund-entry {
+                margin-bottom: 5pt !important;
+                page-break-inside: avoid;
+            }
+            .fund-title { font-size: 10pt !important; font-weight: 600; color: #000 !important; }
+            .fund-detail { font-size: 9pt !important; color: #333 !important; line-height: 1.35 !important; }
 
             .cv-list li {
-                font-size: 8.5pt;
-                padding: 0.1rem 0;
-                border-bottom: none;
-                line-height: 1.3;
-                color: #222;
+                font-size: 9.5pt !important;
+                padding: 1pt 0 !important;
+                border-bottom: none !important;
+                line-height: 1.35 !important;
+                color: #222 !important;
             }
 
-            .skills-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-            .skill-group-label { font-size: 6.5pt; margin-bottom: 0.25rem; }
+            .skills-grid { grid-template-columns: 1fr 1fr; gap: 8pt; }
+            .skill-group-label { font-size: 8pt !important; margin-bottom: 3pt !important; }
+
+            .cv-contact p {
+                font-size: 9.5pt !important;
+                line-height: 1.4 !important;
+                color: #222 !important;
+            }
+
+            a { color: inherit !important; text-decoration: none !important; }
+            a[href]::after { content: none !important; }
 
             @page {
-                margin: 0.55in 0.65in;
+                margin: 0.6in 0.7in;
                 size: letter;
             }
 
-            h1, h2, h3 { page-break-after: avoid; }
-            .cv-block { page-break-inside: avoid; }
+            h1, h2, h3,
+            .section-marker,
+            .cv-sublabel { page-break-after: avoid; }
         }
     </style>
 </head>
@@ -463,11 +529,12 @@
             Curator of Mineral Sciences<br>
             Natural History Museum of Los Angeles County
         </p>
+        <p class="cv-print-contact">Natural History Museum of Los Angeles County · Department of Mineral Sciences · 900 Exposition Blvd., Los Angeles, CA 90007</p>
 
         <p class="cv-summary">Mineral scientist bridging fundamental research with real-world applications in astrobiology, energy materials, and environmental science. Recognized expert in ion exchange mechanisms and biosignature detection. Research spans from searching for life on Mars to developing sustainable lithium extraction methods, with a focus on how minerals interact with their environments and living systems to address global challenges.</p>
 
         <div class="cv-actions">
-            <button onclick="window.print()" class="btn-small">Print CV</button>
+            <button onclick="window.print()" class="btn-small">Print / Save PDF</button>
             <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" class="btn-small">Google Scholar</a>
             <a href="https://www.linkedin.com/in/aaroncelestian" target="_blank" class="btn-small">LinkedIn</a>
         </div>
@@ -688,24 +755,27 @@
                 <span class="section-marker-label">Publications</span>
                 <div class="section-marker-rule"></div>
             </div>
-            <p style="font-size:0.82rem; color:rgba(15,23,42,0.4); margin-bottom:1.5rem;"><a href="#pub-peer" style="color:inherit; text-decoration:none;">77 peer-reviewed articles</a> · <a href="#pub-preprints" style="color:inherit; text-decoration:none;">5 preprints</a> · <a href="#pub-other" style="color:inherit; text-decoration:none;">5 other</a> · <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" style="color:var(--secondary-color);">View on Google Scholar</a></p>
+            <p style="font-size:0.82rem; color:rgba(15,23,42,0.4); margin-bottom:1.5rem;"><a href="#pub-peer" style="color:inherit; text-decoration:none;">79 peer-reviewed articles</a> · <a href="#pub-preprints" style="color:inherit; text-decoration:none;">5 preprints</a> · <a href="#pub-other" style="color:inherit; text-decoration:none;">5 other</a> · <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" style="color:var(--secondary-color);">View on Google Scholar</a></p>
 
             <span class="pub-type" id="pub-peer">Peer-reviewed articles</span>
-            <span class="pub-year">2026 — 14 articles</span>
-            <div class="pub-entry"><p class="pub-title">Bird feathers from a Late Cretaceous coprolite</p><p class="pub-authors">O’Connor, J. K., DeMar, D. G., Carroll, N. R., Chin, K., Armour Smith, E., Holland, M., Clark, A. D., Cooper, C., Kuo, P.-C., Tobin, T. S., Celestian, A. J., Bottjer, D. J., Chiappe, L. M., &amp; Wilson Mantilla, G. P.</p><p class="pub-venue"><em>Current Biology</em>, 2026. https://doi.org/10.1016/j.cub.2026.08.054</p></div>
-            <div class="pub-entry"><p class="pub-title">Raman characterization of carotenoid pigment stability in evaporites under simulated Martian ultraviolet irradiance</p><p class="pub-authors">Perl, S. M., Celestian, A. J., &amp; Corsetti, F. A.</p><p class="pub-venue"><em>Journal of Geophysical Research: Planets</em>, 131, e2026JE009730. https://doi.org/10.1029/2026JE009730</p></div>
+            <span class="pub-year">2027 — 1 article</span>
+            <div class="pub-entry"><p class="pub-title">Unearthed: Raw Beauty, the Convergence of Art and Science in a Fine Mineral Exhibition</p><p class="pub-authors">Celestian, A. J., &amp; Mills, S.</p><p class="pub-venue"><em>Rocks &amp; Minerals</em>, 102(1), 12–25. https://doi.org/10.1080/00357529.2026.2714748</p></div>
+            <span class="pub-year">2026 — 15 articles</span>
+            <div class="pub-entry"><p class="pub-title">Cultivation of halophilic archaea in shallow subsurface Martian conditions has implications for extant life on Mars</p><p class="pub-authors">Robinson, A., McQuaig-Ulrich, S., Dondero, T., Celestian, A., &amp; Perl, S. M.</p><p class="pub-venue"><em>Applied and Environmental Microbiology</em>, 92(12), e01749-26. https://doi.org/10.1128/aem.01749-26</p></div>
+            <div class="pub-entry"><p class="pub-title">Rapid changes to permeable, continental shelf sediment pore water geochemistry in response to olivine addition as a marine carbon dioxide removal technique</p><p class="pub-authors">Quinan, M., Celestian, A., Rollins, N., Steiner, Z., &amp; Berelson, W.</p><p class="pub-venue"><em>Geochimica et Cosmochimica Acta</em>, 434, 269–285. https://doi.org/10.1016/j.gca.2026.10.017</p></div>
+            <div class="pub-entry"><p class="pub-title">Bird feathers from a Late Cretaceous coprolite</p><p class="pub-authors">O’Connor, J. K., DeMar, D. G., Carroll, N. R., Chin, K., Armour Smith, E., Holland, M., Clark, A. D., Cooper, C., Kuo, P.-C., Tobin, T. S., Celestian, A. J., Bottjer, D. J., Chiappe, L. M., &amp; Wilson Mantilla, G. P.</p><p class="pub-venue"><em>Current Biology</em>, 36(19), 5107–5116. https://doi.org/10.1016/j.cub.2026.08.054</p></div>
+            <div class="pub-entry"><p class="pub-title">Raman characterization of carotenoid pigment stability in evaporites under simulated Martian ultraviolet irradiance</p><p class="pub-authors">Perl, S. M., Celestian, A. J., &amp; Corsetti, F. A.</p><p class="pub-venue"><em>Journal of Geophysical Research: Planets</em>, 131(8), e2026JE009730. https://doi.org/10.1029/2026JE009730</p></div>
             <div class="pub-entry"><p class="pub-title">Reply to González González et al.: The contribution of bacteria to kidney stone formation</p><p class="pub-authors">Schmidt, W.C., Yang, R., Schreiber, H.L., Celestian, A., Wong, G.C.L., &amp; Scotland, K.B.</p><p class="pub-venue"><em>Proceedings of the National Academy of Sciences U.S.A.</em>, 123(24), e2609802123. https://doi.org/10.1073/pnas.2609802123</p></div>
             <div class="pub-entry"><p class="pub-title">Groundwater Connectivity and Buffering in Western Australian Hypersaline Lakes: Implications for Late-Stage Martian Lacustrine Systems</p><p class="pub-authors">Plattner, T. A., Schmidt, B. E., Fernandez, N. M., Doran, P. T., Birmingham, M. A., Weber, J. M., Celestian, A., Ingall, E. D., Bowman, J. S., Som, S. M., Odenheimer, A., Bornholdt, T., Sephus, C., Jamison, H. T., Russo, K., Buessecker, S., Fisher, L. A., Klempay, B., Paris, E. R., Skoog, E. J., Weng, M. M., Pozarycki, C., Schartup, A. T., Wray, J. J., Rivera-Hernández, F., &amp; Quartini, E.</p><p class="pub-venue"><em>Earth and Space Science</em>, 13(7), e2026EA005066. https://doi.org/10.1029/2026EA005066</p></div>
-            <div class="pub-entry"><p class="pub-title">Biological Validation and Agnostic Experiments for Extant and Extinct Microbial Life within the Martian Subsurface</p><p class="pub-authors">Perl, Scott M., Cockell, Charles S., Fischer, Woodward W., Sharma, Sunanda, Lloyd, Karen G., Wilhelm, Mary Beth, Corsetti, Frank A., Treude, Tina, Leadbetter, Jared, Giovannelli, Donato, Foreman, Christine M., Freedman, Kevin, Lynch, Kennda, Homann, Martin, Som, Sanjoy M., Wilson, Laurence, Karunatillake, Suniti, Drake, Henrik, Bywaters, Kathryn, Mikucki, Jill, Celestian, Aaron J., Chen, Pin, Guan, Lisa, Ibarra, Yadira, Boland, Justin, Hosseini, Sona, Tosi, Phillipe L., Nisson, Devan M., Murphy, Ashley, Garner, Madeline, Thei, Federico, Biondi, Michele, Propster, Paul</p><p class="pub-venue"><em>Astrobiology</em>, 26(1_suppl), 156S–171S</p></div>
-            <div class="pub-entry"><p class="pub-title">Biofilm-mineral intergrowth defines the hierarchical microarchitecture of calcium oxalate kidney stones</p><p class="pub-authors">Mousavi, A., Cassady, V., Marin, G.G., Thapa, S., Prieto, J., Rowland, D., Gelb, J., et al.</p></div>
-            <div class="pub-entry"><p class="pub-title">Perchlorate supported anaerobic growth in Haloferax volcanii reveals a novel metabolic capability with implications for biosignature degradation</p><p class="pub-authors">Robinson, A., McQuaig-Ulrich, S., Dondero, T., Celestian, A., Perl, S.M.</p><p class="pub-venue"><em>Scientific Reports</em></p></div>
-            <div class="pub-entry"><p class="pub-title">Mapping Quartz and Feldspar Areal Abundance and Grain Sizes Using Integrated VTIR Data</p><p class="pub-authors">Grant, Kathleen, Brodrick, Philip G., Pérez Garcia-Pando, Carlos, Gonçalves Ageitos, María, Celestian, Aaron J., West, A. Joshua</p><p class="pub-venue">AGU Advances, 7(3), e2025AV002151. https://doi.org/10.1029/2025AV002151</p></div>
-            <div class="pub-entry"><p class="pub-title">Mechanism of Lithium Ion Exchange Into Spinel Manganese Oxide</p><p class="pub-authors">Celestian, Aaron J, Bourcier, William, Camiré, Christopher L, Kumar, Jayanthi, Paranthaman, Mariappan Parans</p><p class="pub-venue">Journal of Raman Spectroscopy, 57(1), 131–139</p></div>
-            <div class="pub-entry"><p class="pub-title">Intercalated bacterial biofilms are intrinsic internal components of calcium-based kidney stones</p><p class="pub-authors">Schmidt, William C, Mousavi, Ava, Li, Jiahui, Yang, Rena, et al.</p><p class="pub-venue">Proceedings of the National Academy of Sciences, 123(5), e2517066123</p></div>
-            <div class="pub-entry"><p class="pub-title">Mineral Weathering Experiments for Terrestrial Planetary Analogs in a Continuous-Flow Reactor</p><p class="pub-authors">Weber, Jessica M, Martinez, Eduardo, Sheppard, Rachel Y, Rodriguez, Laura E, Celestian, Aaron, et al.</p><p class="pub-venue">Geofluids, 2026(1), 6180315</p></div>
-            <div class="pub-entry"><p class="pub-title">Molecular Mechanisms of Magnesium Sulfate Crystallization: Bond Length Inversion and the Role of Hydration in Mineral Formation</p><p class="pub-authors">Celestian, Aaron J, Xu, Wenqian, Kubicki, James D, Perl, Scott M</p><p class="pub-venue">American Mineralogist</p></div>
-            <div class="pub-entry"><p class="pub-title">Nitrogen mineral hosts in subduction zone metamorphosed ultramafic rocks: Implications for deep Forearc (to Subarc) transfer</p><p class="pub-authors">Cooperdock, Emily HG, Bonilla, Ailani N, Grabiec, Justine G, Bustos-Moreno, Juan Felipe, Celestian, Aaron J, Mallik, Ananya, Bebout, Gray E</p><p class="pub-venue">Chemical Geology, 707, 123307. https://doi.org/10.1016/j.chemgeo.2026.123307</p></div>
-            <div class="pub-entry"><p class="pub-title">Cadvanite, a New Cadmium Vanadate from the Burro Mine, San Miguel County, Colorado, USA</p><p class="pub-authors">Kampf, Anthony R, Celestian, Aaron J, Ma, Chi, Rose, Timothy P, Marty, Joe</p><p class="pub-venue">The Canadian Journal of Mineralogy and Petrology, 64(2), 185–193</p></div>
+            <div class="pub-entry"><p class="pub-title">Biological Validation and Agnostic Experiments for Extant and Extinct Microbial Life within the Martian Subsurface</p><p class="pub-authors">Perl, Scott M., Cockell, Charles S., Fischer, Woodward W., Sharma, Sunanda, Lloyd, Karen G., Wilhelm, Mary Beth, Corsetti, Frank A., Treude, Tina, Leadbetter, Jared, Giovannelli, Donato, Foreman, Christine M., Freedman, Kevin, Lynch, Kennda, Homann, Martin, Som, Sanjoy M., Wilson, Laurence, Karunatillake, Suniti, Drake, Henrik, Bywaters, Kathryn, Mikucki, Jill, Celestian, Aaron J., Chen, Pin, Guan, Lisa, Ibarra, Yadira, Boland, Justin, Hosseini, Sona, Tosi, Phillipe L., Nisson, Devan M., Murphy, Ashley, Garner, Madeline, Thei, Federico, Biondi, Michele, Propster, Paul</p><p class="pub-venue"><em>Astrobiology</em>, 26(1_suppl), 156S–171S. https://doi.org/10.1177/15311074261464716</p></div>
+            <div class="pub-entry"><p class="pub-title">Perchlorate supported anaerobic growth in Haloferax volcanii reveals a novel metabolic capability with implications for biosignature degradation</p><p class="pub-authors">Robinson, A., McQuaig-Ulrich, S., Dondero, T., Celestian, A., &amp; Perl, S. M.</p><p class="pub-venue"><em>Scientific Reports</em>, 16, 32874. https://doi.org/10.1038/s41598-026-50173-2</p></div>
+            <div class="pub-entry"><p class="pub-title">Mapping Quartz and Feldspar Areal Abundance and Grain Sizes Using Integrated VTIR Data</p><p class="pub-authors">Grant, Kathleen, Brodrick, Philip G., Pérez Garcia-Pando, Carlos, Gonçalves Ageitos, María, Celestian, Aaron J., West, A. Joshua</p><p class="pub-venue"><em>AGU Advances</em>, 7(3), e2025AV002151. https://doi.org/10.1029/2025AV002151</p></div>
+            <div class="pub-entry"><p class="pub-title">Mechanism of Lithium Ion Exchange Into Spinel Manganese Oxide</p><p class="pub-authors">Celestian, Aaron J, Bourcier, William, Camiré, Christopher L, Kumar, Jayanthi, Paranthaman, Mariappan Parans</p><p class="pub-venue"><em>Journal of Raman Spectroscopy</em>, 57(1), 131–139</p></div>
+            <div class="pub-entry"><p class="pub-title">Intercalated bacterial biofilms are intrinsic internal components of calcium-based kidney stones</p><p class="pub-authors">Schmidt, William C, Mousavi, Ava, Li, Jiahui, Yang, Rena, et al.</p><p class="pub-venue"><em>Proceedings of the National Academy of Sciences</em>, 123(5), e2517066123</p></div>
+            <div class="pub-entry"><p class="pub-title">Mineral Weathering Experiments for Terrestrial Planetary Analogs in a Continuous-Flow Reactor</p><p class="pub-authors">Weber, Jessica M, Martinez, Eduardo, Sheppard, Rachel Y, Rodriguez, Laura E, Celestian, Aaron, et al.</p><p class="pub-venue"><em>Geofluids</em>, 2026(1), 6180315</p></div>
+            <div class="pub-entry"><p class="pub-title">Molecular Mechanisms of Magnesium Sulfate Crystallization: Bond Length Inversion and the Role of Hydration in Mineral Formation</p><p class="pub-authors">Celestian, Aaron J, Xu, Wenqian, Kubicki, James D, Perl, Scott M</p><p class="pub-venue"><em>American Mineralogist</em>, 111(9), 1333–1343. https://doi.org/10.2138/am-2025-9913</p></div>
+            <div class="pub-entry"><p class="pub-title">Nitrogen mineral hosts in subduction zone metamorphosed ultramafic rocks: Implications for deep Forearc (to Subarc) transfer</p><p class="pub-authors">Cooperdock, Emily HG, Bonilla, Ailani N, Grabiec, Justine G, Bustos-Moreno, Juan Felipe, Celestian, Aaron J, Mallik, Ananya, Bebout, Gray E</p><p class="pub-venue"><em>Chemical Geology</em>, 707, 123307. https://doi.org/10.1016/j.chemgeo.2026.123307</p></div>
+            <div class="pub-entry"><p class="pub-title">Cadvanite, a New Cadmium Vanadate from the Burro Mine, San Miguel County, Colorado, USA</p><p class="pub-authors">Kampf, Anthony R, Celestian, Aaron J, Ma, Chi, Rose, Timothy P, Marty, Joe</p><p class="pub-venue"><em>The Canadian Journal of Mineralogy and Petrology</em>, 64(2), 185–193</p></div>
             <span class="pub-year">2025 — 3 articles</span>
             <div class="pub-entry"><p class="pub-title">Evaporitic Preservation of Modern Carotenoid Biomarkers and Halophilic Microorganisms in Mars Analog Hypersaline Environments</p><p class="pub-authors">Perl, Scott M, Baxter, Bonnie K, Celestian, Aaron J, et al.</p><p class="pub-venue">Astrobiology, 25(11), 765–776</p></div>
             <div class="pub-entry"><p class="pub-title">Evidence for Low Dissolved Silica in mid-Mesozoic Oceans</p><p class="pub-authors">Yager, Joyce A, West, A Joshua, Trower, Elizabeth J, Fischer, Woodward W, Celestian, Aaron J, et al.</p><p class="pub-venue">American Journal of Science, 325, 1</p></div>
@@ -794,7 +864,7 @@
 
             <span class="pub-type" id="pub-preprints">Preprints</span>
             <span class="pub-year">2026 — 1 preprint</span>
-            <div class="pub-entry"><p class="pub-title">Cultivation of halophilic archaea in shallow subsurface martian conditions has implications for extant life on Mars</p><p class="pub-authors">Robinson, A., McQuaig-Ulrich, S., Dondero, T., Celestian, A., &amp; Perl, S. M.</p><p class="pub-venue"><em>bioRxiv</em>. https://doi.org/10.64898/2026.07.11.737928</p></div>
+            <div class="pub-entry"><p class="pub-title">Biofilm-mineral intergrowth defines the hierarchical microarchitecture of calcium oxalate kidney stones</p><p class="pub-authors">Mousavi, A., Cassady, V., Gonzalez Marin, G., Thapa, S., Prieto, J., Rowland, D., Gelb, J., Corsetti, F. A., Scotland, K. B., &amp; Celestian, A. J.</p><p class="pub-venue"><em>Research Square</em>. https://doi.org/10.21203/rs.3.rs-9996475/v1</p></div>
             <span class="pub-year">2025 — 1 preprint</span>
             <div class="pub-entry"><p class="pub-title">RamanLab: A Comprehensive Cross-Platform Software Suite for Advanced Raman Spectroscopy Analysis</p><p class="pub-authors">Celestian, Aaron J</p><p class="pub-venue">Authorea. https://doi.org/10.22541/au.175269971.11603902/v1</p></div>
             <span class="pub-year">2019 — 2 preprints</span>
@@ -963,7 +1033,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Aaron Celestian. Last updated: August 2026</p>
+            <p>&copy; 2026 Aaron Celestian. Last updated: December 2026</p>
         </div>
     </footer>
 
