@@ -101,7 +101,7 @@ const HEROES = [
 
 function pickHero() {
   const params = new URLSearchParams(window.location.search);
-  const forced = params.get("hero");
+  const forced = params.get("hero") || window.location.hash.slice(1);
   if (forced) {
     const match = HEROES.find((h) => h.id === forced);
     if (match) return match;

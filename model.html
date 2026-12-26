@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Interactive crystal model</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* Embedded by index.html; choose a model with #lokelma, #halite, #shell15 or #quartz */
+html,body{margin:0;height:100%;background:#060810;overflow:hidden}
+.hero,.hero-stage{position:relative;height:100%;min-height:0;margin:0;padding:0}
+.hero-ctrl-next,.hero-xrd-badge{display:none!important}
+.hero-meta-hud{top:16px!important}
+@media(max-width:600px){.hero-meta-hud{display:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-stage">
+    <canvas id="hero-canvas" aria-label="Rotating three-dimensional crystal model"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-xrd-badge"><span class="hero-xrd-label"></span><span class="hero-xrd-tooltip"></span></div>
+  </div>
+  <div class="hero-meta-hud" id="heroMetaHud" hidden></div>
+</header>
+<script type="module" src="hero-boot.js?v=81"></script>
+</body>
+</html>

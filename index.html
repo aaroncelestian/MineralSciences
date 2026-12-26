@@ -1,781 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aaron Celestian — Mineral Sciences</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@300..800&family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
-      }
-    }
-    </script>
-    <script type="module" src="hero-boot.js?v=80"></script>
-    <script src="https://cdn.plot.ly/plotly-latest.min.js" defer></script>
-    <script type="module" src="https://js.arcgis.com/5.0/embeddable-components/"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" defer></script>
-    <style>
-        /* Critical: prevent Safari FOUC of display-sized h1 / mid-screen identity */
-        h1.nav-brand {
-            font-size: 1.35rem;
-            font-weight: 650;
-            margin: 0;
-            line-height: 1.2;
-        }
-        .hero {
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-identity {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 2;
-            margin: 0;
-            background: none;
-        }
-        .hero-typewriter-box {
-            position: relative;
-            isolation: isolate;
-            -webkit-transform: translateZ(0);
-            transform: translateZ(0);
-        }
-        .hero-typewriter-box::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image: linear-gradient(
-                180deg,
-                rgba(6, 8, 16, 0) 0%,
-                rgba(6, 8, 16, 0.35) 32%,
-                rgba(6, 8, 16, 0.82) 68%,
-                rgb(6, 8, 16) 100%
-            );
-            -webkit-mask-image: linear-gradient(
-                180deg,
-                rgba(0, 0, 0, 0) 0%,
-                rgba(0, 0, 0, 0.55) 28%,
-                #000 55%
-            );
-            mask-image: linear-gradient(
-                180deg,
-                rgba(0, 0, 0, 0) 0%,
-                rgba(0, 0, 0, 0.55) 28%,
-                #000 55%
-            );
-        }
-        .hero-typewriter-box .hero-eyebrow,
-        .hero-typewriter-box .hero-typewriter {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ── Article layout overrides ── */
-
-        /* Narrow the prose column for readability */
-        .article-container {
-            max-width: 740px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Remove alternating section backgrounds — one continuous scroll */
-        .section, .section-alt {
-            background: transparent;
-            padding: 0;
-            border: none;
-        }
-
-        /* Each narrative block */
-        .narrative-block {
-            padding: 3.5rem 0 1rem;
-        }
-
-        /* Subdued section marker — replaces heavy h2 */
-        .section-marker {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .section-marker-label {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 300;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.32);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .section-marker-rule {
-            flex: 1;
-            height: 0.5px;
-            background: rgba(15, 23, 42, 0.12);
-        }
-
-        /* Hide the old h2 inside sections */
-        .section h2,
-        .section-alt h2 {
-            display: none;
-        }
-
-        /* Body paragraphs */
-        .section-intro, .about-text p {
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: 1.0rem;
-            font-weight: 380;
-            line-height: 1.9;
-            color: rgba(15, 23, 42, 0.82);
-            margin-bottom: 1.3rem;
-            max-width: 680px;
-        }
-
-        /* Opening graf — larger, display serif */
-        .opening-graf {
-            font-family: 'Fraunces', ui-serif, Georgia, serif;
-            font-size: 1.28rem;
-            font-weight: 500;
-            line-height: 1.65;
-            color: rgba(11, 16, 32, 0.95);
-            margin-bottom: 1.4rem;
-            max-width: 680px;
-        }
-
-        /* Pull quotes */
-        .pull-quote {
-            font-family: 'Fraunces', ui-serif, Georgia, serif;
-            font-size: 1.15rem;
-            font-style: italic;
-            font-weight: 500;
-            line-height: 1.55;
-            border-left: 2px solid #2d6a4f;
-            padding: 0.4rem 0 0.4rem 1.4rem;
-            margin: 2rem 0;
-            color: rgba(11, 16, 32, 0.88);
-            max-width: 600px;
-        }
-
-        /* Remove about-wrap constraint */
-        .about-wrap { max-width: none; }
-
-        /* Field map */
-        .viz-card {
-            margin: 2rem 0 0.5rem;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 32px rgba(2, 6, 23, 0.14);
-        }
-
-        /* Expand button */
-        .expand-btn {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 300;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            padding: 0.55rem 1.2rem;
-            border-radius: 999px;
-            border: 0.5px solid rgba(15, 23, 42, 0.2);
-            background: transparent;
-            color: rgba(15, 23, 42, 0.55);
-            cursor: pointer;
-            margin: 0.5rem 0 1.5rem;
-            transition: all 0.25s ease;
-            box-shadow: none;
-        }
-
-        .expand-btn:hover {
-            background: rgba(45, 106, 79, 0.06);
-            border-color: #2d6a4f;
-            color: #2d6a4f;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* Publications — keep existing style but tighten spacing */
-        .publication {
-            padding: 1.75rem 0;
-            border-bottom: 0.5px solid rgba(15, 23, 42, 0.1);
-        }
-
-        .publication:last-of-type {
-            border-bottom: none;
-        }
-
-        /* Video items — full width stacked */
-        .video-item {
-            margin: 0 0 2.5rem;
-        }
-
-        .video-item iframe {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: none;
-            border-radius: 12px;
-            display: block;
-        }
-
-        .video-item p {
-            font-size: 0.85rem;
-            color: rgba(15, 23, 42, 0.45);
-            margin-top: 0.6rem;
-            font-family: 'IBM Plex Mono', monospace;
-            font-weight: 300;
-            letter-spacing: 0.03em;
-        }
-
-        /* Media credits inline */
-        .media-credits {
-            margin: 1rem 0 2rem;
-            padding: 0;
-            background: none;
-            border: none;
-        }
-
-        .media-credits p {
-            font-size: 0.92rem;
-            color: rgba(15, 23, 42, 0.6);
-            line-height: 1.8;
-            margin-bottom: 0.4rem;
-        }
-
-        /* Sub-section labels inside Media (Videos, Press) */
-        .sub-label {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.62rem;
-            font-weight: 300;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.28);
-            margin: 2.5rem 0 1.25rem;
-            display: block;
-        }
-
-        /* PoX Substack button — match expand-btn style */
-        .pox-block-text .btn-small {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 300;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            padding: 0.55rem 1.2rem;
-            border-radius: 999px;
-            border: 0.5px solid rgba(15, 23, 42, 0.2);
-            background: transparent;
-            color: rgba(15, 23, 42, 0.55);
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.25s ease;
-            box-shadow: none;
-        }
-
-        .pox-block-text .btn-small:hover {
-            background: rgba(45, 106, 79, 0.06);
-            border-color: #2d6a4f;
-            color: #2d6a4f;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* PoX card — lighter */
-        .pox-block {
-            display: flex;
-            gap: 1.75rem;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            margin: 1rem 0 2rem;
-        }
-
-        .pox-block img {
-            width: 120px;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
-        .pox-block-text h4 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.3rem;
-        }
-
-        .pox-block-text .project-meta {
-            font-size: 0.8rem;
-            color: rgba(15,23,42,0.45);
-            margin-bottom: 0.6rem;
-            font-family: 'IBM Plex Mono', monospace;
-            letter-spacing: 0.05em;
-        }
-
-        .pox-block-text p {
-            font-size: 0.95rem;
-            color: rgba(15,23,42,0.72);
-            line-height: 1.7;
-            margin-bottom: 0.75rem;
-        }
-
-        /* Press cards — lighter, no box shadow */
-        .project-card {
-            border: none;
-            border-top: 0.5px solid rgba(15,23,42,0.1);
-            border-radius: 0;
-            padding: 1.5rem 0;
-            background: transparent;
-            box-shadow: none;
-        }
-
-        .project-card h4 {
-            font-size: 1.0rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.25rem;
-        }
-
-        .project-card .project-meta {
-            font-size: 0.78rem;
-            color: rgba(15,23,42,0.42);
-            font-family: 'IBM Plex Mono', monospace;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.6rem;
-        }
-
-        .project-card p {
-            font-size: 0.9rem;
-            color: rgba(15,23,42,0.65);
-            line-height: 1.75;
-        }
-
-        /* Closing statement */
-        .closing-statement {
-            max-width: 680px;
-            margin: 3rem auto 4rem;
-            padding: 2rem 0 0;
-            border-top: 0.5px solid rgba(15,23,42,0.1);
-            background: none;
-            backdrop-filter: none;
-            border-left: none;
-            border-right: none;
-            border-bottom: none;
-            border-radius: 0;
-            box-shadow: none;
-        }
-
-        .closing-statement p {
-            font-size: 1.0rem;
-            line-height: 1.85;
-            color: rgba(15,23,42,0.7);
-        }
-
-        /* Google Scholar button — center it */
-        .center-cta {
-            margin: 2rem 0;
-            display: flex;
-            justify-content: flex-start;
-        }
-
-        /* Story map link */
-        .story-map-link {
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Contact section */
-        #contact.section {
-            padding: 3.5rem 0;
-        }
-
-        #contact h2 {
-            display: block;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 300;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.32);
-            margin-bottom: 2rem;
-        }
-
-        /* Publications section heading */
-        #publications h2 {
-            display: block;
-        }
-
-        /* Fieldwork map caption */
-        .map-caption {
-            font-size: 0.82rem;
-            color: rgba(15,23,42,0.42);
-            font-style: italic;
-            margin-top: 0.75rem;
-            font-family: 'IBM Plex Mono', monospace;
-            font-weight: 300;
-            letter-spacing: 0.02em;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Celestian, mineral scientist</title>
+<meta name="description" content="Aaron Celestian is Curator of Mineral Sciences at the Natural History Museum of Los Angeles County. He studies what crystals record, and what we can do with it: life in salt, kidney stones, ion exchange and lithium.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minerals remember. Aaron Celestian reads the record.">
+<meta property="og:description" content="Life sealed in salt, bacteria inside kidney stones, and crystals that sort atoms. Research from the Natural History Museum of Los Angeles County.">
+<meta property="og:url" content="https://aaroncelestian.github.io/MineralSciences/">
+<meta property="og:image" content="https://aaroncelestian.github.io/MineralSciences/images/web/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aaroncelestian.github.io/MineralSciences/">
+<link rel="icon" href="images/web/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="name" href="index.html">Aaron Celestian</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#minerals">New minerals</a><a href="#public">Media</a><a href="field-map.html">Field map</a><a href="cv.html">CV</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </nav>
+</header>
 
-    <nav class="navbar">
-        <div class="container">
-            <h1 class="nav-brand">Aaron Celestian, Ph.D.</h1>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#field">Field</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#minerals">Minerals</a></li>
-                <li><a href="field-map.html">Field Map</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <div class="hero-stage">
-            <canvas id="hero-canvas"></canvas>
-            <div class="hero-vignette"></div>
-            <div class="hero-xrd-badge">
-                <span class="hero-xrd-label">[001]</span>
-                <span class="hero-xrd-tooltip">Drag to rotate · α-Quartz · Cu Kα · reciprocal space</span>
-            </div>
-        </div>
-        <div class="hero-meta-hud" id="heroMetaHud" hidden></div>
-        <div class="hero-identity">
-            <div class="hero-typewriter-box">
-                <div class="hero-eyebrow">Curator of Mineral Sciences · Natural History Museum of Los Angeles County</div>
-                <div class="hero-typewriter" id="heroTypewriter"></div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ═══════════════════════════════════════
-         ABOUT
-    ════════════════════════════════════════ -->
-    <section id="about" class="section">
-        <div class="article-container">
-            <div class="narrative-block">
-
-                <div class="section-marker">
-                    <span class="section-marker-label">About</span>
-                    <div class="section-marker-rule"></div>
-                </div>
-
-                <p class="opening-graf">I didn't fall in love with minerals because they're beautiful. I fell in love with them because they <em>remember</em>. And because what they remember turns out to matter — sometimes enormously, for people who have never thought about a mineral in their lives.</p>
-
-                <p class="section-intro">Two minerals. Two problems nobody planned to solve. One underlying principle. A microporous titanium silicate framework is now the cleanup material for radioactive cesium contamination at Fukushima Daiichi. A zirconium silicate, geometrically related but structurally distinct, is the active ingredient in Lokelma — an FDA-approved drug that pulls lethal excess potassium from the bloodstream of people whose kidneys can no longer do it. We characterized the ion-selectivity mechanism that makes microporous frameworks capable of this kind of precision — and described it before anyone knew what it was going to be used for. That is what basic science does when you give it enough time.</p>
-
-                <blockquote class="pull-quote">"Minerals are the planet's oldest archivists. Most of us walk past them without knowing what they're holding."</blockquote>
-
-                <p class="section-intro">That's the logic this research program runs on. Every crystal that has ever grown — in a volcanic vent three kilometers beneath the ocean floor, in the hypersaline pools of a California desert, inside the body of a person who never knew it was forming — carries a chemical record of the conditions that made it. Temperature. Pressure. What was dissolved in the water. Whether anything alive was nearby. Minerals are the planet's oldest archivists, and most of us walk past them without knowing what they're holding. My job is to read those records. And then — this is the part that keeps me here — to ask what we can do with what they say.</p>
-
-                <p class="section-intro">I'm the Curator of Mineral Sciences at the Natural History Museum of Los Angeles County — steward of one of the finest mineral collections in the world: more than 150,000 specimens, some of them billions of years old, gathered from every geologically significant corner of the planet. Most people think of a museum collection as a display case. It isn't. It's a research instrument — a library where every book was written by the Earth itself, and where the newest chapters are still being written in geothermal brines, in the bones of marine organisms, in the walls of craters on Mars.</p>
-
-                <p class="section-intro">That comparative depth — 150,000 specimens, six continents, 4.5 billion years of Earth history — changes what questions you can ask. When I pull a halite crystal from a California salt lake and find something unexpected in its fluid inclusions, I can set it against material from a dozen other hypersaline systems in the collection. That's a question a university laboratory with no collection simply cannot ask.</p>
-
-                <blockquote class="pull-quote">"A natural history museum is not where science goes to be preserved. It's where science goes to be done."</blockquote>
-
-                <p class="section-intro">There's something in the weight of a crystal, in the way light moves through it, that gets me every time, even now. I think that's the thing that actually drives the research: not the applications, not the papers, but the persistent suspicion that whatever the mineral is doing at the atomic level is stranger and more interesting than anything we've thought to look for yet. So far, that suspicion has been right every time.</p>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         FIELD RESEARCH
-    ════════════════════════════════════════ -->
-    <section id="field" class="section">
-        <div class="article-container">
-            <div class="narrative-block">
-
-                <div class="section-marker">
-                    <span class="section-marker-label">Field Research</span>
-                    <div class="section-marker-rule"></div>
-                </div>
-
-                <p class="opening-graf">The questions don't start in the laboratory. They start in the field, where the ground tells you something the textbook didn't anticipate — and where the thing you weren't looking for turns out to be the most important thing you found.</p>
-
-                <!-- Gold video — best footage, sets field/explorer register before science gets heavy -->
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/cZNgRjP-93U"
-                            title="Black Sand &amp; Gold | The Placer Geology of the Missouri River"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    <p>Black Sand &amp; Gold — The Placer Geology of the Missouri River</p>
-                </div>
-
-                <p class="section-intro">Salt lakes where the water is more chemistry than water. Desert playas where a billion years of continental runoff has been concentrated into a crust you can crack with your boot. Hydrothermal systems where the temperature gradient from vent to seafloor compresses the entire history of mineral formation into a few vertical meters. I work at those margins deliberately — not for the scenery, but because extreme environments are where Earth's processes run fast enough, and concentrate their signatures strongly enough, that you can actually see what's happening. In a temperate river system, the geochemistry is subtle. At the edge of a hypersaline lake in Western Australia, it is not. The record is right there, and it is legible, if you know what you're reading.</p>
-
-                <p class="section-intro">What comes back from those places — specimens, fluid samples, drill core, field measurements — feeds directly into the museum's research infrastructure: X-ray diffraction, Raman spectroscopy, high-resolution electron imaging, synchrotron access at national facilities. The field generates the questions. The laboratory reads the answers. The collection holds the evidence for the next person who needs to ask something we haven't thought of yet.</p>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         RESEARCH
-    ════════════════════════════════════════ -->
-    <section id="research" class="section">
-        <div class="article-container">
-            <div class="narrative-block">
-
-                <div class="section-marker">
-                    <span class="section-marker-label">Research</span>
-                    <div class="section-marker-rule"></div>
-                </div>
-
-                <p class="opening-graf">Every research program I run follows the same logic: find the record, read the record, ask what the record means for something alive.</p>
-
-                <p class="section-intro">Sometimes that means examining halite crystals from Searles Lake looking for the chemical signatures of microbial life preserved inside fluid inclusions — tiny pockets of ancient water, sealed inside a crystal, sitting in the dark for tens of thousands of years. The water is still there. The chemistry is still there. If something was living in that water when the crystal formed, the evidence may still be there too. For decades, the standard assumption was that these inclusions were geochemically inert — ancient water, sealed off, irrelevant to biology. That assumption is wrong. We are learning to read what the inclusions actually hold. And what we learn here has a direct bearing on how we design the next generation of Mars rovers — because the evaporite sequences at Searles Lake are among the best geological analogs for the sedimentary environments Mars orbiters keep finding evidence of. We are practicing the method on Earth so we know what to look for there.</p>
-
-                <!-- Searles Lake video — earned by the fluid inclusions paragraph -->
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/44BXfaC_6R8?start=114"
-                            title="Countyology: Searching for Life in Salt Crystals"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    <p>Searching for Life in Salt Crystals — Astrobiology &amp; Halite Biosignatures</p>
-                </div>
-
-                <p class="section-intro">Sometimes it means recognizing that nature solved an engineering problem millions of years before we did — and that the solution is sitting in the crystal structure of a mineral we already had in the collection. The titanium silicate framework of sitinakite has a cage geometry that selects for potassium ions with extraordinary precision. That same geometry, it turns out, is what biological potassium ion channels use to regulate electrochemical gradients across cell membranes. Evolution and mineralogy arrived at the same solution independently, for the same reason: the geometry works. Understanding that mechanism — characterizing exactly why this arrangement of atoms selects for cesium and potassium so precisely — led directly to two applications nobody planned: the emergency cleanup of radioactive wastewater at Fukushima Daiichi, and Lokelma, an FDA-approved drug that pulls excess potassium from the bloodstream of people whose kidneys can no longer do it. Same crystal. Same mechanism. I described the mechanism that made both possible. That is what basic science does when you let it run long enough.</p>
-
-                <blockquote class="pull-quote">"Same crystal geometry. Same mechanism. One saves a contaminated bay. One keeps a heart from stopping."</blockquote>
-
-                <p class="section-intro">It turns out that minerals and living systems have been collaborating on structural problems far longer than we have. Stromatolites — the layered mineral structures built by microbial mats in shallow seas — are the oldest macroscopic evidence of life on Earth, some of them 3.5 billion years old. They are not fossils in the conventional sense. They are architecture: the physical record of bacteria directing mineral precipitation to build structures that served biological purposes. Minerals and microbes, co-constructing something neither could build alone.</p>
-
-                <p class="section-intro">That same logic appears in one of the most medically significant findings this laboratory has produced. When we imaged kidney stones at synchrotron resolution, we found bacterial biofilm woven into the calcium oxalate matrix itself — not sitting on the surface, not contamination introduced during handling, but structurally integrated into the crystal architecture, as if the stone grew around the bacteria deliberately. Published in PNAS in 2026, this finding means kidney stone disease may be partly microbial in origin — opening a direct path to antibiotic and microbiome-targeted therapies for a condition affecting one in eleven people worldwide. From stromatolites to oncology: the mineral didn't just record the biology. The mineral is the biology.</p>
-
-                <blockquote class="pull-quote">"The mineral didn't just record the biology. The mineral is the biology."</blockquote>
-
-                <button class="expand-btn" onclick="toggleSection('salton-sea', this)">Continue — lithium and the Salton Sea ›</button>
-                <div id="salton-sea" class="expandable-section">
-                    <p class="section-intro">The fourth thread asks whether the geothermal brine beneath the Salton Sea — hot, metal-rich, biologically active — might be a lithium source that doesn't require open-pit mining, because salt-tolerant bacteria are already doing the concentration work at the mineral-fluid interface. That question sits at the intersection of microbiology, economic geology, and energy policy. It belongs in a museum because a museum is the only institution with the deep-time collection, the analytical infrastructure, and the public mandate to work across all three at once.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         MINERAL DISCOVERY
-    ════════════════════════════════════════ -->
-    <section id="minerals" class="section">
-        <div class="article-container">
-            <div class="narrative-block">
-
-                <div class="section-marker">
-                    <span class="section-marker-label">New Mineral Species</span>
-                    <div class="section-marker-rule"></div>
-                </div>
-
-                <p class="opening-graf">When the International Mineralogical Association approves a new mineral species, it means something very specific: a unique atomic arrangement, found in nature, that has never been formally characterized. A new combination of elements, locked into a geometry the universe invented on its own, that now has a name.</p>
-
-                <p class="section-intro">I have named seventeen of them. People sometimes assume that mineral discovery is a collector's pursuit — a trophy, a postage stamp in a catalogue. But every new mineral is a new material. And new materials are where new science begins.</p>
-
-                <p class="section-intro">Take rowleyite. I found it at a mine in the Arizona desert — structurally unlike anything in the existing database. That distinction isn't merely academic. The same cage-like framework geometry that makes rowleyite crystallographically unique may make it capable of something extraordinary: carrying a drug molecule through the bloodstream and releasing it only when it reaches a tumor. We are investigating that possibility now. A mineral no one had ever heard of, potentially deployed in an oncology ward.</p>
-
-                <p class="section-intro">Most mineral discoverers stop at the name. The discovery earns a place in the catalogue and the work moves on. I don't stop there — because the catalogue is not the point. The point is what comes next: asking what this new arrangement of atoms can do, and whether anyone, anywhere, has a problem that this geometry might solve. Basic science advancing applied science — not the other way around.</p>
-
-                <blockquote class="pull-quote">"Seventeen species. Each one a door that didn't exist before we opened it."</blockquote>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         MEDIA & PUBLIC SCIENCE
-    ════════════════════════════════════════ -->
-    <section id="media" class="section">
-        <div class="article-container">
-            <div class="narrative-block">
-
-                <div class="section-marker">
-                    <span class="section-marker-label">Media &amp; Public Science</span>
-                    <div class="section-marker-rule"></div>
-                </div>
-
-                <p class="opening-graf">Science belongs to everyone. Not as a destination you earn through credentials, but as a way of seeing — one that anyone can learn, and that changes what you notice about the world for the rest of your life. That's the obligation the museum floor carries. That's what <em>Pocketful of χtals</em> is for.</p>
-
-                <p class="section-intro"><em>Pocketful of χtals</em> treats mineralogy the way it deserves: as one of the most consequential and under-told stories in science. Each piece starts from a single mineral and follows it wherever it goes — into nuclear physics, into medicine, into the history of pigments, into the search for life on other planets. The goal is never simplification. It's translation.</p>
-
-                <p class="section-intro"><em>Unearthed: Raw Beauty</em>, running at NHMLAC through 2027, is the same argument made physical. Some of the largest and rarest uncut mineral specimens ever displayed — not as decoration, but as evidence: this is what the Earth has been building for four billion years, and we are only beginning to understand what it means. These specimens formed in the dark, underground, with no audience. They didn't need one. But now we get to see them — and that changes things.</p>
-
-                <div class="pox-block">
-                    <img src="images/pox.jpeg" alt="Pocketful of χtals">
-                    <div class="pox-block-text">
-                        <h4>Pocketful of χtals</h4>
-                        <p class="project-meta">Host &amp; Creator · Blog &amp; Podcast on Substack</p>
-                        <p>Each piece starts from a single mineral and follows it wherever it goes — into nuclear waste cleanup, into emergency medicine, into the history of paint. The goal is never simplification. It's translation.</p>
-                        <a href="https://aaroncelestian.substack.com" target="_blank" class="btn-small">Read &amp; Listen on Substack</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         CLOSING
-    ════════════════════════════════════════ -->
-    <div class="article-container">
-        <div class="closing-statement">
-            <p>The papers, the patents, the software tools, the mineral species — they are the evidence log of a research program built on one conviction: that the most important things minerals do are the things we haven't asked them about yet.</p>
-            <p style="margin-top:1rem; font-size:0.9rem; color:rgba(15,23,42,0.5);">
-                <a href="cv.html" style="color: var(--secondary-color);">Curriculum Vitae</a> ·
-                <a href="https://aaroncelestian.substack.com" style="color: var(--secondary-color);">Pocketful of χtals</a>
-            </p>
-        </div>
+<main id="main">
+<section class="hero-home">
+  <div class="say">
+    <h1><span>Minerals remember.</span> <span>I read the record.</span></h1>
+    <p class="lead">I’m Aaron Celestian, Curator of Mineral Sciences at the Natural History Museum of Los Angeles County. I look for life sealed in salt, bacteria inside kidney stones, and crystals that can do useful work.</p>
+    <div class="acts">
+      <a class="btn main" href="#contact" data-topic="Research Collaboration">Work with me</a>
+      <a class="btn" href="#contact" data-topic="Speaking Engagement">Book a talk</a>
+      <a class="btn" href="#contact" data-topic="Media">Press inquiry</a>
     </div>
+  </div>
+  <figure><img src="images/web/tourmaline.webp" width="1700" height="2305" alt="Three pink tourmaline crystals rising from a base of pale violet mica" fetchpriority="high"><figcaption>Lithium tourmaline</figcaption></figure>
+</section>
 
-    <!-- ═══════════════════════════════════════
-         CONTACT
-    ════════════════════════════════════════ -->
-    <section id="contact" class="section" style="padding: 3.5rem 0;">
-        <div class="article-container">
+<section id="about"><div class="two">
+  <figure role="img" aria-label="Aaron Celestian standing in front of a banded stone panel"></figure>
+  <div class="copy">
+    <h2>I didn’t fall in love with minerals because they’re beautiful.</h2>
+    <p class="lead">I fell in love with them because they remember. Every crystal carries a chemical record of what made it: the temperature, the pressure, the water, and whether anything alive was nearby.</p>
+    <p>I look after more than 150,000 specimens. People think of a museum collection as a display case. It’s a research instrument, and it lets us ask questions a university lab without a collection can’t.</p>
+    <p>What keeps me here is the suspicion that whatever a mineral is doing at the atomic level is stranger than anything we’ve thought to look for yet.</p>
+    <div class="links"><a href="cv.html">Read my CV</a><a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en">Google Scholar</a></div>
+  </div>
+</div></section>
 
-            <div class="section-marker" style="margin-bottom:2rem;">
-                <span class="section-marker-label">Contact</span>
-                <div class="section-marker-rule"></div>
-            </div>
+<div id="research"><span id="field"></span>
+<section class="band" id="salt"><div class="wrap two">
+  <div class="copy">
+    <h2>Life, sealed in salt</h2>
+    <p class="lead">When a salt lake dries, its crystals trap tiny pockets of the water they grew in. If something was living in that water, the evidence may still be there.</p>
+    <p>At Searles Lake, California, those pockets have been in the dark for tens of thousands of years. They were long treated as inert. I think they’re an archive, and learning to read them here tells us what to look for on Mars.</p>
+    <div class="links"><a href="https://doi.org/10.1029/2026JE009730">Read the JGR Planets paper</a><a href="#public" data-video="countyology">Watch the video</a><a href="#contact" data-topic="Research Collaboration">Talk astrobiology with me</a></div>
+  </div>
+  <figure class="zoom">
+    <div class="view">
+      <img class="on" src="images/web/halite-1.webp" width="1400" height="1050" alt="A rectangular halite crystal under the microscope, with stepped bands of trapped fluid inside">
+      <img src="images/web/halite-2.webp" width="1400" height="1050" loading="lazy" alt="Closer view of the bands, now visible as rows of fluid pockets">
+      <img src="images/web/halite-3.webp" width="1400" height="1050" loading="lazy" alt="Closest view, showing individual box-shaped fluid pockets">
+    </div>
+    <div class="seg" role="group" aria-label="Magnification"><button aria-pressed="true">Whole crystal</button><button aria-pressed="false">Closer</button><button aria-pressed="false">Trapped water</button></div>
+    <figcaption>Halite at three magnifications. Each picture carries its own scale bar.</figcaption>
+  </figure>
+</div></section>
 
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-address">
-                        <p><strong>Aaron Celestian, PhD</strong><br>
-                        Curator, Mineral Sciences<br>
-                        Natural History Museum of Los Angeles County<br>
-                        900 Exposition Blvd.<br>
-                        Los Angeles, CA 90007</p>
-                    </div>
-                    <div class="contact-profiles">
-                        <p class="profiles-label">Academic &amp; Professional Profiles</p>
-                        <ul class="profile-list">
-                            <li><a href="https://www.linkedin.com/in/aaroncelestian/" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://www.researchgate.net/profile/Aaron-Celestian" target="_blank">ResearchGate</a></li>
-                            <li><a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank">Google Scholar</a></li>
-                            <li><a href="https://orcid.org/0000-0003-0775-6380" target="_blank">ORCID</a></li>
-                            <li><a href="https://github.com/aaroncelestian" target="_blank">GitHub</a></li>
-                        </ul>
-                    </div>
-                    <div class="contact-substack">
-                        <a href="https://aaroncelestian.substack.com/" target="_blank">Pocketful of χtals on Substack →</a>
-                    </div>
-                </div>
-                <div class="contact-form-wrapper">
-                    <div class="fs-success" data-fs-success></div>
-                    <div class="fs-error" data-fs-error></div>
-                    <form id="contact-form" class="contact-form">
-                        <div class="form-group">
-                            <label for="contact-name">Name</label>
-                            <input type="text" id="contact-name" name="name" required placeholder="Your name" data-fs-field>
-                            <span class="fs-field-error" data-fs-error="name"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-affiliation">Affiliation</label>
-                            <input type="text" id="contact-affiliation" name="affiliation" placeholder="Institution or organization" data-fs-field>
-                            <span class="fs-field-error" data-fs-error="affiliation"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-subject">Subject</label>
-                            <select id="contact-subject" name="subject" required data-fs-field>
-                                <option value="" disabled selected>Select a topic</option>
-                                <option value="Research Collaboration">Research Collaboration</option>
-                                <option value="Speaking Engagement">Speaking Engagement</option>
-                                <option value="Media">Media</option>
-                                <option value="Other">Other</option>
-                            </select>
-                            <span class="fs-field-error" data-fs-error="subject"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-message">Message</label>
-                            <textarea id="contact-message" name="message" required rows="5" placeholder="Your message" data-fs-field></textarea>
-                            <span class="fs-field-error" data-fs-error="message"></span>
-                        </div>
-                        <button type="submit" class="btn-submit" data-fs-submit-btn>Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="band" id="stone"><div class="wrap two">
+  <figure><div class="cut" role="img" aria-label="Cut face of a kidney stone, showing rippled amber growth layers"></div><figcaption>Cross-section of a kidney stone</figcaption></figure>
+  <div class="copy">
+    <h2>Bacteria may help build kidney stones</h2>
+    <p class="lead">Inside calcium-based stones we found bacterial biofilm woven through the crystal. It wasn’t on the surface. It was part of the architecture.</p>
+    <p>If bacteria help build the stone, then stopping them could become part of the treatment. That’s where I think this leads.</p>
+    <div class="figure-stat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>About one in 11 people in the United States has had a kidney stone.</p>
+    <div class="links"><a href="https://doi.org/10.1073/pnas.2517066123">Read the PNAS paper</a><a href="#contact" data-topic="Research Collaboration">Collaborate on biominerals</a></div>
+  </div>
+</div></section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Aaron Celestian. Last updated: May 2026</p>
-            <p class="hero-attribution">Hero animation: rotating X-ray diffraction pattern, α-quartz (SiO₂), Cu Kα radiation (λ = 1.5418 Å)</p>
-        </div>
-    </footer>
+<section class="band" id="framework"><div class="wrap">
+  <div class="head">
+    <h2>Crystals that sort atoms</h2>
+    <p class="lead">Some crystals are full of channels only a few atoms wide. Get the geometry right and they pull one element out of a crowd. I study how they choose.</p>
+  </div>
+  <iframe id="model" title="Interactive three-dimensional crystal model" data-src="model.html#lokelma"></iframe>
+  <div class="seg" role="group" aria-label="Choose a model"><button data-m="lokelma" aria-pressed="true">Potassium drug</button><button data-m="halite" aria-pressed="false">Salt</button><button data-m="shell15" aria-pressed="false">Kidney stone</button><button data-m="quartz" aria-pressed="false">Quartz</button></div>
+  <p class="note" id="mnote">Sodium zirconium cyclosilicate, sold as Lokelma, swapping hydrogen for potassium. Drag to turn it.</p>
+  <div class="uses">
+    <div><h3>In nuclear cleanup</h3><p>A titanium silicate with this kind of selectivity captures radioactive cesium at Fukushima Daiichi. We published how it picks cesium in 2007 and 2008, before the accident.</p></div>
+    <div><h3>In medicine</h3><p>A zirconium silicate, a different crystal that works on the same principle, removes excess potassium in people whose kidneys can’t.</p><div class="links" style="margin-top:0"><a href="https://doi.org/10.1371/journal.pone.0298661">Read the PLOS ONE paper</a></div></div>
+  </div>
+</div></section>
 
-    <script src="script.js"></script>
-    <script>
-        // Typewriter — cycles through strings, types and deletes
-        // Hero-specific first lines (hero id set by hero-boot.js on <html data-hero>)
-        const defaultStrings = [
-            "Minerals cured a disease. I found the mechanism.",
-            "I work in deep time. The questions reach all the way to tomorrow.",
-            "One geometry. Fukushima. Medicine. Same crystal family.",
-            "Life leaves its signature in stone. My job is to read it.",
-            "A natural history museum is the longest laboratory on Earth.",
-            "Bacteria didn't just inhabit kidney stones. They built them.",
-            "One crystal geometry. Two applications. Fukushima and your pharmacy."
-        ];
-        const heroFirstLine = {
-            shell15: "DNA with phosphate backbone in a calcium oxalate solution.",
-            halite: "Life finds haven inside crystals.",
-        };
+<section class="band" id="lithium"><div class="photo" role="img" aria-label="Six people in hard hats standing on a white salt flat beside rows of dark material"></div>
+  <div class="wrap two">
+    <div class="copy"><h2>Lithium without the open pit</h2></div>
+    <div><p class="lead">Batteries need lithium, and salty water is full of it. The hard part is taking the lithium and leaving everything else.</p>
+    <p>With Oak Ridge National Laboratory and industry partners, we work on manganese oxide crystals that do that sorting. The sorbents won an R&amp;D 100 Award in 2024. I’m also asking whether salt-loving microbes in brines like the Salton Sea’s could do some of the concentrating for us.</p>
+    <div class="links"><a href="#contact" data-topic="Research Collaboration">Partner on critical minerals</a></div></div>
+  </div>
+</section>
 
-        let strings = null;
-        let si = 0, ci = 0, deleting = false;
-        const el = document.getElementById('heroTypewriter');
+<section class="band" id="cabinet"><div class="wrap">
+  <div class="two" style="align-items:end"><h2>Not everything that happened was written down</h2>
+  <p class="lead">The Borghese–Windsor Cabinet was made around 1620 and covered in agate and lapis. Its stones hold a history that no document does. Drag across it to see what the light sees.</p></div>
+  <div class="swipe">
+    <div class="pair"><img src="images/web/cabinet-visible.webp" width="1170" height="810" loading="lazy" alt="Facade of the cabinet, inlaid with coloured stones and gilt columns"><img class="over" src="images/web/cabinet-spectral.webp" width="1170" height="810" loading="lazy" alt="The same facade as a false-colour spectral map, with some stones glowing green and blue"><div class="bar"></div><input type="range" min="0" max="100" value="52" aria-label="Compare the photograph with the spectral map"></div>
+    <div class="ends"><span>Photograph</span><span>Hyperspectral map, false color</span></div>
+  </div>
+  <div class="links"><a href="https://aaroncelestian.substack.com/p/borghese-windsor-cabinet-396">Read the cabinet’s story</a><a href="#contact" data-topic="Research Collaboration">Ask about an object</a></div>
+</div></section>
+</div>
 
-        function type() {
-            if (!el) return;
-            if (!strings) {
-                strings = defaultStrings.slice();
-                const first = heroFirstLine[document.documentElement.dataset.hero];
-                if (first) strings[0] = first;
-            }
-            const s = strings[si];
-            if (!deleting) {
-                ci++;
-                el.textContent = s.slice(0, ci);
-                if (ci === s.length) { deleting = true; setTimeout(type, 2400); return; }
-                setTimeout(type, 42);
-            } else {
-                ci--;
-                el.textContent = s.slice(0, ci);
-                if (ci === 0) { deleting = false; si = (si + 1) % strings.length; setTimeout(type, 380); return; }
-                setTimeout(type, 20);
-            }
-        }
-        setTimeout(type, 1400);
+<section class="band" id="minerals"><div class="wrap">
+  <div class="two"><h2>Eighteen minerals nobody had described before</h2>
+  <div><p class="lead">With Anthony Kampf and other colleagues, I’ve helped describe eighteen new species. Each one is an arrangement of atoms that science hadn’t recorded.</p>
+  <p>For me the name is the start. Rowleyite has one of the most porous frameworks known in a mineral, and I want to know if it could carry a cancer drug to a tumor.</p></div></div>
+  <ul class="species" aria-label="New minerals"><li>Rowleyite</li><li>Phoxite</li><li>Jasonsmithite</li><li>Barwoodite</li><li>Flaggite</li><li>Cadvanite</li><li>Allantoin</li><li>Natrosulfatourea</li><li>Camanchacaite</li><li>Chinchorroite</li><li>Espadaite</li><li>Magnesiofluckite</li><li>Picaite</li><li>Ríosecoite</li><li>Relianceite-(K)</li><li>Thebaite-(NH₄)</li><li>Dendoraite-(NH₄)</li><li>Svornostite-(NH₄)</li></ul>
+</div></section>
 
-        // Expand/collapse for Salton Sea section
-        function toggleSection(id, btn) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const open = el.classList.toggle('open');
-            btn.textContent = open ? 'Collapse ‹' : 'Continue — lithium and the Salton Sea ›';
-        }
-    </script>
-    <script>
-        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#contact-form', formId: 'xrejjbry' });
-    </script>
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<section class="band" id="public"><div class="wrap">
+  <div class="two">
+    <figure class="art"><img src="images/web/pox.webp" width="900" height="900" loading="lazy" alt="Watercolor of a person in a bright shirt with purple crystals in the chest pocket"></figure>
+    <div class="copy"><h2>Pocketful of χtals</h2>
+    <p class="lead">My blog and podcast. Each piece takes one mineral and follows it wherever it goes: into medicine, nuclear physics, the history of paint, or the search for life on other planets.</p>
+    <a class="btn" href="https://aaroncelestian.substack.com">Read and listen on Substack</a></div>
+  </div>
+  <figure class="watch">
+    <iframe id="video" title="Gold: exploring and mining in Montana" data-src="https://www.youtube-nocookie.com/embed/cZNgRjP-93U" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="seg" role="group" aria-label="Choose a video"><button data-v="eldorado" aria-pressed="true">El Dorado</button><button data-v="countyology" aria-pressed="false">Countyology</button><button data-v="unearthed" aria-pressed="false">Unearthed</button></div>
+    <figcaption class="note" id="vnote">El Dorado Bar on the Missouri River: black sand, placer gold, and the record a river leaves behind. <a href="https://www.youtube.com/watch?v=cZNgRjP-93U">Watch on YouTube</a>.</figcaption>
+  </figure>
+  <ul class="shows">
+    <li><h3>See the crystals</h3><p><em>Unearthed: Raw Beauty</em> brings together some of the largest and rarest uncut specimens ever displayed. At the museum through April 18, 2027. <a href="https://nhm.org/unearthed-rare-mineral-exhibition">Exhibition details</a>.</p></li>
+    <li><h3>See the fieldwork</h3><p><a href="#public" data-video="eldorado">Black sand and gold on the Missouri River</a>, on video. Or explore the <a href="field-map.html">map of field sites</a>.</p></li>
+    <li><h3>In the press</h3><p>History Channel, Discovery Channel, NPR, <em>The New York Times</em>, <em>National Geographic</em>, Reuters and <em>Eos</em>. <a href="#contact" data-topic="Media">Request an interview</a>.</p></li>
+    <li><h3>Catalog a collection</h3><p><a href="https://apps.apple.com/app/specimenpro/id6753773469">SpecimenPro</a> is my iPhone and iPad app for photos, labels, measurements, and provenance. Free to start on the App Store.</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap two">
+  <div class="copy"><h2>Bring me a strange question</h2>
+    <p class="lead">The most important things minerals do may be the things nobody has asked them yet. If you have a problem, a sample, a story or an audience, I’d like to hear about it.</p>
+    <p>Aaron Celestian, Ph.D.<br>Natural History Museum of Los Angeles County<br>900 Exposition Blvd., Los Angeles, CA 90007<br><a href="mailto:acelestian@nhm.org">acelestian@nhm.org</a><br><a href="https://www.instagram.com/aaroncelestian/">Instagram @aaroncelestian</a></p>
+    <figure><img src="images/web/aaron-contact.jpg" width="640" height="710" loading="lazy" alt="Aaron Celestian smiling in the mineral collection, arms crossed"></figure>
+  </div>
+  <form id="form" action="https://formspree.io/f/xrejjbry" method="POST">
+    <fieldset><legend>What’s this about?</legend><div class="pick">
+      <label><input type="radio" name="subject" value="Research Collaboration" required checked><span>Research</span></label>
+      <label><input type="radio" name="subject" value="Speaking Engagement"><span>A talk</span></label>
+      <label><input type="radio" name="subject" value="Media"><span>Press</span></label>
+      <label><input type="radio" name="subject" value="Student"><span>Studying with you</span></label>
+      <label><input type="radio" name="subject" value="Supporting the collection"><span>Supporting the collection</span></label>
+      <label><input type="radio" name="subject" value="Other"><span>Something else</span></label></div></fieldset>
+    <div class="pairf"><div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div></div>
+    <div class="field"><label for="f-aff">Organization (optional)</label><input id="f-aff" name="affiliation" autocomplete="organization"></div>
+    <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Send message</button>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><a href="https://www.linkedin.com/in/aaroncelestian/">LinkedIn</a><a href="https://www.instagram.com/aaroncelestian/">Instagram</a><a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Aaron-Celestian">ResearchGate</a><a href="https://orcid.org/0000-0003-0775-6380">ORCID</a><a href="https://github.com/aaroncelestian">GitHub</a><a href="https://apps.apple.com/app/specimenpro/id6753773469">SpecimenPro</a><a href="https://aaroncelestian.substack.com">Substack</a></div><p>© 2026 Aaron Celestian</p></div></footer>
+<script src="home.js?v=2"></script>
 </body>
 </html>

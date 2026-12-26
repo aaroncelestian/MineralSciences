@@ -1,542 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV — Aaron Celestian</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@300..800&family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        /* ── CV typography — all hierarchy defined here, no inline styles ── */
-
-        .cv-wrap {
-            max-width: 820px;
-            margin: 0 auto;
-            padding: 3rem 24px 5rem;
-        }
-
-        /* Hero */
-        .cv-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 300;
-            font-size: clamp(2.2rem, 4vw, 3.2rem);
-            color: rgba(11, 16, 32, 0.92);
-            letter-spacing: 0.04em;
-            line-height: 1.1;
-            margin-bottom: 0.4rem;
-        }
-
-        .cv-title {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 300;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.42);
-            margin-bottom: 1.75rem;
-            line-height: 1.8;
-        }
-
-        .cv-summary {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            line-height: 1.85;
-            color: rgba(15, 23, 42, 0.62);
-            max-width: 640px;
-            margin-bottom: 2rem;
-            font-weight: 380;
-        }
-
-        /* Action buttons */
-        .cv-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 2.5rem;
-        }
-
-        /* Internal nav */
-        .cv-subnav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 0.5px solid rgba(15, 23, 42, 0.1);
-            margin-bottom: 3rem;
-        }
-
-        .cv-subnav a {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.55);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .cv-subnav a:hover { color: rgba(15, 23, 42, 0.85); }
-
-        /* Section blocks */
-        .cv-block {
-            margin-bottom: 3.5rem;
-        }
-
-        /* Section marker — same as main page */
-        .section-marker {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .section-marker-label {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.62rem;
-            font-weight: 300;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.28);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .section-marker-rule {
-            flex: 1;
-            height: 0.5px;
-            background: rgba(15, 23, 42, 0.1);
-        }
-
-        /* Sub-labels within sections — Current Positions, Television, etc. */
-        .cv-sublabel {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.58rem;
-            font-weight: 300;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.22);
-            margin: 2rem 0 0.9rem;
-            display: block;
-        }
-
-        /* CV item row */
-        .cv-item {
-            margin-bottom: 1.4rem;
-        }
-
-        .cv-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.2rem;
-        }
-
-        /* Role / degree title */
-        .cv-role {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: rgba(15, 23, 42, 0.88);
-            letter-spacing: -0.01em;
-        }
-
-        /* Date */
-        .cv-date {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 300;
-            color: rgba(15, 23, 42, 0.32);
-            white-space: nowrap;
-            font-style: normal;
-        }
-
-        /* Institution / subtitle */
-        .cv-item p,
-        .cv-inst {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.88rem;
-            color: rgba(15, 23, 42, 0.48);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        /* Publication type + year dividers */
-        .pub-type {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.55);
-            margin: 2.75rem 0 0.25rem;
-            display: block;
-            scroll-margin-top: 5rem;
-        }
-
-        .pub-type:first-of-type {
-            margin-top: 0.5rem;
-        }
-
-        .pub-year {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.58rem;
-            font-weight: 300;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.22);
-            margin: 2.25rem 0 0.9rem;
-            display: block;
-        }
-
-        .pub-type + .pub-year {
-            margin-top: 1rem;
-        }
-
-        /* Publication entry */
-        .pub-entry {
-            margin-bottom: 1.1rem;
-            padding-bottom: 1.1rem;
-            border-bottom: 0.5px solid rgba(15, 23, 42, 0.06);
-        }
-
-        .pub-entry:last-child { border-bottom: none; }
-
-        .pub-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: rgba(15, 23, 42, 0.82);
-            line-height: 1.5;
-            margin-bottom: 0.2rem;
-        }
-
-        .pub-authors {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.82rem;
-            color: rgba(15, 23, 42, 0.42);
-            line-height: 1.5;
-            margin-bottom: 0.15rem;
-        }
-
-        .pub-venue {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.82rem;
-            color: rgba(15, 23, 42, 0.38);
-            font-style: italic;
-        }
-
-        /* Funding entry */
-        .fund-entry {
-            margin-bottom: 1.1rem;
-        }
-
-        .fund-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: rgba(15, 23, 42, 0.82);
-            line-height: 1.5;
-        }
-
-        .fund-detail {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.84rem;
-            color: rgba(15, 23, 42, 0.48);
-            margin-top: 0.15rem;
-        }
-
-        /* Lists */
-        .cv-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .cv-list li {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            color: rgba(15, 23, 42, 0.72);
-            line-height: 1.75;
-            padding: 0.25rem 0;
-            border-bottom: 0.5px solid rgba(15, 23, 42, 0.05);
-        }
-
-        .cv-list li:last-child { border-bottom: none; }
-
-        .cv-list li span.item-label {
-            font-weight: 500;
-            color: rgba(15, 23, 42, 0.82);
-        }
-
-        /* Research interests list */
-        .research-list li {
-            padding: 0.35rem 0;
-        }
-
-        /* Skills grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-group-label {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.58rem;
-            font-weight: 300;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(15, 23, 42, 0.28);
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-
-        /* Contact info */
-        .cv-contact p {
-            font-size: 0.9rem;
-            color: rgba(15, 23, 42, 0.65);
-            line-height: 1.9;
-        }
-
-        .cv-contact a {
-            color: var(--secondary-color);
-            text-decoration: none;
-        }
-
-        /* Metrics strip — removed, not needed */
-
-        /* CV-specific section marker overrides — must be last */
-        .cv-wrap .section-marker-label {
-            color: rgba(15, 23, 42, 0.60) !important;
-            font-size: 0.68rem !important;
-            font-weight: 400 !important;
-            letter-spacing: 0.22em !important;
-        }
-
-        .cv-wrap .section-marker-rule {
-            background: rgba(15, 23, 42, 0.22) !important;
-        }
-
-        .cv-wrap .cv-sublabel {
-            color: rgba(15, 23, 42, 0.45) !important;
-            font-size: 0.62rem !important;
-            font-weight: 400 !important;
-        }
-
-        @media (max-width: 600px) {
-            .cv-item-header { flex-direction: column; }
-            .cv-subnav { gap: 1.25rem; }
-        }
-
-        .cv-print-contact { display: none; }
-
-        @media print {
-            .navbar, footer, .cv-actions, .cv-subnav, .hamburger { display: none !important; }
-
-            html, body {
-                background: white !important;
-                animation: none !important;
-                font-size: 10pt !important;
-                line-height: 1.35 !important;
-                color: #111 !important;
-                word-spacing: normal !important;
-            }
-
-            .cv-wrap {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-
-            .cv-name {
-                font-size: 18pt !important;
-                margin-bottom: 2pt !important;
-                color: #000 !important;
-            }
-
-            .cv-title {
-                font-size: 9pt !important;
-                margin-bottom: 4pt !important;
-                letter-spacing: 0.08em !important;
-                color: #333 !important;
-            }
-
-            .cv-print-contact {
-                display: block !important;
-                font-family: 'Inter', sans-serif;
-                font-size: 8.5pt;
-                color: #333;
-                margin: 0 0 8pt;
-            }
-
-            .cv-summary {
-                font-size: 9.5pt !important;
-                line-height: 1.4 !important;
-                margin-bottom: 10pt !important;
-                max-width: none !important;
-                color: #222 !important;
-            }
-
-            .cv-block {
-                margin-bottom: 10pt !important;
-                page-break-inside: auto !important;
-            }
-
-            .section-marker { margin-bottom: 5pt !important; }
-            .section-marker-label {
-                font-size: 8pt !important;
-                color: #333 !important;
-                letter-spacing: 0.12em !important;
-            }
-            .section-marker-rule { background: #999 !important; }
-
-            .cv-item {
-                margin-bottom: 5pt !important;
-                page-break-inside: avoid;
-            }
-            .cv-item-header {
-                flex-direction: row !important;
-                justify-content: space-between;
-                align-items: baseline;
-            }
-            .cv-role { font-size: 10pt !important; font-weight: 600; color: #000 !important; }
-            .cv-date { font-size: 8.5pt !important; color: #444 !important; white-space: nowrap; }
-            .cv-item p, .cv-inst {
-                font-size: 9pt !important;
-                color: #333 !important;
-                line-height: 1.35 !important;
-            }
-
-            .cv-sublabel {
-                font-size: 8pt !important;
-                margin: 7pt 0 2pt !important;
-                color: #444 !important;
-            }
-
-            .pub-type {
-                font-size: 8.5pt !important;
-                margin: 10pt 0 3pt !important;
-                color: #222 !important;
-                letter-spacing: 0.1em !important;
-                page-break-after: avoid;
-            }
-
-            .pub-year {
-                font-size: 8pt !important;
-                margin: 7pt 0 3pt !important;
-                color: #444 !important;
-                border-top: 0.5px solid #ccc;
-                padding-top: 4pt;
-                page-break-after: avoid;
-            }
-
-            .pub-entry {
-                margin-bottom: 5pt !important;
-                padding-bottom: 0 !important;
-                border-bottom: none !important;
-                page-break-inside: avoid;
-            }
-
-            .pub-title {
-                font-size: 9.5pt !important;
-                font-weight: 600 !important;
-                color: #000 !important;
-                line-height: 1.3 !important;
-                margin-bottom: 0 !important;
-            }
-
-            .pub-authors {
-                font-size: 8.5pt !important;
-                color: #333 !important;
-                line-height: 1.3 !important;
-                margin-bottom: 0 !important;
-            }
-
-            .pub-venue {
-                font-size: 8.5pt !important;
-                color: #333 !important;
-                font-style: italic;
-                line-height: 1.3 !important;
-            }
-
-            .fund-entry {
-                margin-bottom: 5pt !important;
-                page-break-inside: avoid;
-            }
-            .fund-title { font-size: 10pt !important; font-weight: 600; color: #000 !important; }
-            .fund-detail { font-size: 9pt !important; color: #333 !important; line-height: 1.35 !important; }
-
-            .cv-list li {
-                font-size: 9.5pt !important;
-                padding: 1pt 0 !important;
-                border-bottom: none !important;
-                line-height: 1.35 !important;
-                color: #222 !important;
-            }
-
-            .skills-grid { grid-template-columns: 1fr 1fr; gap: 8pt; }
-            .skill-group-label { font-size: 8pt !important; margin-bottom: 3pt !important; }
-
-            .cv-contact p {
-                font-size: 9.5pt !important;
-                line-height: 1.4 !important;
-                color: #222 !important;
-            }
-
-            a { color: inherit !important; text-decoration: none !important; }
-            a[href]::after { content: none !important; }
-
-            @page {
-                margin: 0.6in 0.7in;
-                size: letter;
-            }
-
-            h1, h2, h3,
-            .section-marker,
-            .cv-sublabel { page-break-after: avoid; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Aaron Celestian</title>
+<meta name="description" content="Curriculum vitae of Aaron Celestian, Curator of Mineral Sciences at the Natural History Museum of Los Angeles County. 79 peer-reviewed articles.">
+<link rel="icon" href="images/web/icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="cv.css">
 </head>
-<body>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="name" href="index.html">Aaron Celestian</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#about">About</a><a href="index.html#research">Research</a><a href="index.html#minerals">New minerals</a><a href="index.html#public">Media</a><a href="field-map.html">Field map</a><a href="cv.html" aria-current="page">CV</a>
+    <a class="btn" href="index.html#contact">Get in touch</a>
+  </nav>
+</header>
 
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Aaron Celestian</div>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#field">Field</a></li>
-                <li><a href="index.html#research">Research</a></li>
-                <li><a href="index.html#minerals">Minerals</a></li>
-                <li><a href="field-map.html">Field Map</a></li>
-                <li><a href="cv.html">CV</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<main id="main">
+<div class="cv-wrap">
 
-    <div class="cv-wrap">
-
-        <p class="cv-name">Aaron Celestian, Ph.D.</p>
+        <h1 class="cv-name">Aaron Celestian, Ph.D.</h1>
         <p class="cv-title">
             Curator of Mineral Sciences<br>
             Natural History Museum of Los Angeles County
         </p>
-        <p class="cv-print-contact">Natural History Museum of Los Angeles County · Department of Mineral Sciences · 900 Exposition Blvd., Los Angeles, CA 90007</p>
+        <p class="cv-print-contact">Natural History Museum of Los Angeles County · Department of Mineral Sciences · 900 Exposition Blvd., Los Angeles, CA 90007 · acelestian@nhm.org</p>
 
         <p class="cv-summary">Mineral scientist bridging fundamental research with real-world applications in astrobiology, energy materials, and environmental science. Recognized expert in ion exchange mechanisms and biosignature detection. Research spans from searching for life on Mars to developing sustainable lithium extraction methods, with a focus on how minerals interact with their environments and living systems to address global challenges.</p>
 
         <div class="cv-actions">
-            <button onclick="window.print()" class="btn-small">Print / Save PDF</button>
-            <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" class="btn-small">Google Scholar</a>
-            <a href="https://www.linkedin.com/in/aaroncelestian" target="_blank" class="btn-small">LinkedIn</a>
+            <button onclick="window.print()" class="btn">Print / Save PDF</button>
+            <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" class="btn">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/aaroncelestian" target="_blank" class="btn">LinkedIn</a>
         </div>
 
         <nav class="cv-subnav">
@@ -755,7 +255,7 @@
                 <span class="section-marker-label">Publications</span>
                 <div class="section-marker-rule"></div>
             </div>
-            <p style="font-size:0.82rem; color:rgba(15,23,42,0.4); margin-bottom:1.5rem;"><a href="#pub-peer" style="color:inherit; text-decoration:none;">79 peer-reviewed articles</a> · <a href="#pub-preprints" style="color:inherit; text-decoration:none;">5 preprints</a> · <a href="#pub-other" style="color:inherit; text-decoration:none;">5 other</a> · <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank" style="color:var(--secondary-color);">View on Google Scholar</a></p>
+            <p class="pub-count"><a href="#pub-peer">79 peer-reviewed articles</a> · <a href="#pub-preprints">5 preprints</a> · <a href="#pub-other">5 other</a> · <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en">View on Google Scholar</a></p>
 
             <span class="pub-type" id="pub-peer">Peer-reviewed articles</span>
             <span class="pub-year">2027 — 1 article</span>
@@ -813,7 +313,7 @@
             <div class="pub-entry"><p class="pub-title">Neoarchean (2.7 Ga) lacustrine stromatolite deposits in the Hartbeesfontein Basin, South Africa</p><p class="pub-authors">Wilmeth, DT, Corsetti, FA, Beukes, NJ, Celestian, AJ, et al.</p><p class="pub-venue">Precambrian Research, 320, 291–302</p></div>
             <div class="pub-entry"><p class="pub-title">In situ Cs and H exchange into gaidonnayite and proposed mechanisms of ion diffusion</p><p class="pub-authors">Celestian, Aaron J, Lively, Jason, Xu, Wenqian</p><p class="pub-venue">Inorganic Chemistry, 58(3), 1919–1928</p></div>
             <div class="pub-entry"><p class="pub-title">Aragonite dissolution kinetics and calcite/aragonite ratios in sinking and suspended particles in the North Pacific</p><p class="pub-authors">Dong, Sijia, Berelson, William M, Celestian, Aaron J, et al.</p><p class="pub-venue">Earth and Planetary Science Letters, 515, 1–12</p></div>
-            <div class="pub-entry"><p class="pub-title">Camanchacaite, chinchorroite, espadaite, and three additional new minerals from the Torrecillas mine, Chile</p><p class="pub-authors">Kampf, Anthony R, Nash, Barbara P, Celestian, Aaron J, Dini, Maurizio, Molina Donoso, Arturo A</p><p class="pub-venue">Mineralogical Magazine, 83(5), 655–671</p></div>
+            <div class="pub-entry"><p class="pub-title">Camanchacaite, chinchorroite, espadaite, magnesiofluckite, picaite and ríosecoite: six new hydrogen-arsenate minerals from the Torrecillas mine, Iquique Province, Chile</p><p class="pub-authors">Kampf, Anthony R, Nash, Barbara P, Celestian, Aaron J, Dini, Maurizio, Molina Donoso, Arturo A</p><p class="pub-venue">Mineralogical Magazine, 83(5), 655–671</p></div>
             <div class="pub-entry"><p class="pub-title">Phoxite, the first phosphate-oxalate mineral</p><p class="pub-authors">Kampf, Anthony R, Celestian, Aaron J, Nash, Barbara P, Marty, Joe</p><p class="pub-venue">American Mineralogist, 104(7), 973–979</p></div>
             <div class="pub-entry"><p class="pub-title">Uppermost Triassic phosphorites from Williston Lake, Canada: link to fluctuating euxinic-anoxic conditions before the end-Triassic mass extinction</p><p class="pub-authors">Larina, Ekaterina, Bottjer, David J, Corsetti, Frank A, Celestian, Aaron J, et al.</p><p class="pub-venue">Scientific Reports, 9(1), 18790</p></div>
             <div class="pub-entry"><p class="pub-title">Pressure-induced hydration and formation of bilayer ice in nacrite, a kaolin-group clay</p><p class="pub-authors">Hwang, Huijeong, Choi, Jinhyuk, Celestian, Aaron J, Vogt, Thomas, Lee, Yongjae, et al.</p><p class="pub-venue">ACS Earth and Space Chemistry, 4(2), 183–188</p></div>
@@ -993,6 +493,7 @@
                     <ul class="cv-list">
                         <li>Python — Data Analysis</li>
                         <li>RamanLab — Developer</li>
+                        <li><a href="https://apps.apple.com/app/specimenpro/id6753773469" target="_blank">SpecimenPro</a> — Developer, App Store</li>
                         <li>Crystallography Software</li>
                         <li>Machine Learning</li>
                     </ul>
@@ -1023,32 +524,18 @@
                 Natural History Museum of Los Angeles County<br>
                 Department of Mineral Sciences<br>
                 900 Exposition Blvd., Los Angeles, CA 90007<br>
+                <a href="mailto:acelestian@nhm.org">acelestian@nhm.org</a><br>
                 <a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en" target="_blank">Google Scholar</a> ·
                 <a href="https://www.linkedin.com/in/aaroncelestian" target="_blank">LinkedIn</a> ·
+                <a href="https://www.instagram.com/aaroncelestian/" target="_blank">Instagram</a> ·
                 <a href="https://aaroncelestian.substack.com/" target="_blank">Pocketful of Xtals</a>
             </p>
         </div>
 
     </div>
+</main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Aaron Celestian. Last updated: December 2026</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offset = 80;
-                    window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
-                }
-            });
-        });
-    </script>
+<footer><div class="wrap"><div><a href="https://www.linkedin.com/in/aaroncelestian/">LinkedIn</a><a href="https://www.instagram.com/aaroncelestian/">Instagram</a><a href="https://scholar.google.com/citations?user=Yp2uw-0AAAAJ&hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Aaron-Celestian">ResearchGate</a><a href="https://orcid.org/0000-0003-0775-6380">ORCID</a><a href="https://github.com/aaroncelestian">GitHub</a><a href="https://apps.apple.com/app/specimenpro/id6753773469">SpecimenPro</a><a href="https://aaroncelestian.substack.com">Substack</a></div><p>© 2026 Aaron Celestian. Last updated: December 2026</p></div></footer>
+<script src="home.js?v=2"></script>
 </body>
 </html>
