@@ -78,9 +78,9 @@ const videos = {
     note: 'A walk through the mineral lab: kidney stones, lithium, and life sealed in salt. <a href="https://www.youtube.com/watch?v=44BXfaC_6R8">Watch on YouTube</a>.',
   },
   unearthed: {
-    src: "https://www.youtube-nocookie.com/embed/7YrG3lEjOgo",
-    title: "Extraordinary Minerals Explained! Inside NHMLA's Unearthed: Raw Beauty",
-    note: 'Walking Unearthed: Raw Beauty with Aaron Palke of GIA. <a href="https://www.youtube.com/watch?v=7YrG3lEjOgo">Watch on YouTube</a>.',
+    src: "https://www.youtube-nocookie.com/embed/8IzHo9JlY5E",
+    title: "Marvel At Some Of The Rarest And Most Spectacular Mineral Specimens Ever Discovered",
+    note: 'A walk through Unearthed: Raw Beauty with favorite specimens from the exhibition. <a href="https://www.youtube.com/watch?v=8IzHo9JlY5E">Watch on YouTube</a>.',
   },
 };
 const video = $("#video");
